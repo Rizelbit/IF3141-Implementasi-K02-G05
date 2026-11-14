@@ -1,0 +1,42 @@
+<odoo>
+<record id="pr_tree" model="ir.ui.view"><field name="name">pr_tree</field><field name="model">moyan.pr</field><field name="arch" type="xml">
+<tree><field name="name"/><field name="product_id"/><field name="quantity"/><field name="stock"/><field name="threshold"/><field name="estimated_total"/><field name="state"/></tree>
+</field></record>
+<record id="pr_form" model="ir.ui.view"><field name="name">pr_form</field><field name="model">moyan.pr</field><field name="arch" type="xml">
+<form><header><button name="action_submit" type="object" string="Ajukan PR" groups="moyan_operations.group_warehouse" invisible="state != 'draft'"/><button name="action_manager" type="object" string="Setujui Store Manager" groups="moyan_operations.group_manager" invisible="state != 'manager'"/><button name="action_po" type="object" string="Verifikasi anggaran &amp; Terbitkan PO" groups="moyan_operations.group_finance" invisible="state != 'finance'"/><button name="action_reject" type="object" string="Tolak" groups="moyan_operations.group_manager" invisible="state != 'manager'"/><button name="action_reject" type="object" string="Tolak" groups="moyan_operations.group_finance" invisible="state != 'finance'"/><field name="state" widget="statusbar" readonly="1"/></header><sheet><group><field name="name"/><field name="simulation"/><field name="product_id"/><field name="quantity"/><field name="uom_id"/><field name="stock"/><field name="threshold"/><field name="vendor_id"/><field name="unit_price"/><field name="estimated_total"/><field name="budget"/><field name="decision"/><field name="po_id"/></group></sheet></form>
+</field></record>
+<record id="pr_search" model="ir.ui.view"><field name="name">pr_search</field><field name="model">moyan.pr</field><field name="arch" type="xml">
+<search><field name="name"/></search>
+</field></record>
+<record id="action_pr" model="ir.actions.act_window"><field name="name">L-14/15 Pengajuan &amp; Persetujuan PR</field><field name="res_model">moyan.pr</field><field name="view_mode">tree,form</field><field name="domain">[]</field><field name="context">{}</field></record>
+<record id="import_tree" model="ir.ui.view"><field name="name">import_tree</field><field name="model">moyan.import</field><field name="arch" type="xml">
+<tree><field name="name"/><field name="kind"/><field name="state"/></tree>
+</field></record>
+<record id="import_form" model="ir.ui.view"><field name="name">import_form</field><field name="model">moyan.import</field><field name="arch" type="xml">
+<form><header><button name="action_validate" type="object" string="Pratinjau validasi" groups="moyan_operations.group_warehouse" invisible="state == 'done'"/><button name="action_apply" type="object" string="Jalankan simulasi" groups="moyan_operations.group_warehouse" invisible="state != 'valid'"/><field name="state" widget="statusbar" readonly="1"/></header><sheet><group><field name="name"/><field name="kind"/><field name="payload"/><field name="preview"/></group></sheet></form>
+</field></record>
+<record id="import_search" model="ir.ui.view"><field name="name">import_search</field><field name="model">moyan.import</field><field name="arch" type="xml">
+<search><field name="name"/></search>
+</field></record>
+<record id="action_import" model="ir.actions.act_window"><field name="name">L-05 Impor — SIMULASI</field><field name="res_model">moyan.import</field><field name="view_mode">tree,form</field><field name="domain">[]</field><field name="context">{}</field></record>
+<record id="recon_tree" model="ir.ui.view"><field name="name">recon_tree</field><field name="model">moyan.reconciliation</field><field name="arch" type="xml">
+<tree><field name="name"/><field name="date"/><field name="order_id"/><field name="pos_amount"/><field name="external_amount"/><field name="difference"/><field name="state"/></tree>
+</field></record>
+<record id="recon_form" model="ir.ui.view"><field name="name">recon_form</field><field name="model">moyan.reconciliation</field><field name="arch" type="xml">
+<form><header><button name="action_compare" type="object" string="Bandingkan nominal" groups="moyan_operations.group_finance" invisible="False"/><field name="state" widget="statusbar" readonly="1"/></header><sheet><group><field name="name"/><field name="date"/><field name="order_id"/><field name="pos_amount"/><field name="external_amount"/><field name="difference"/><field name="note"/></group></sheet></form>
+</field></record>
+<record id="recon_search" model="ir.ui.view"><field name="name">recon_search</field><field name="model">moyan.reconciliation</field><field name="arch" type="xml">
+<search><field name="name"/><field name="date"/><filter name="period" string="Periode" date="date"/></search>
+</field></record>
+<record id="action_recon" model="ir.actions.act_window"><field name="name">L-18 Rekonsiliasi — SIMULASI</field><field name="res_model">moyan.reconciliation</field><field name="view_mode">tree,form</field><field name="domain">[]</field><field name="context">{}</field></record>
+<record id="incident_tree" model="ir.ui.view"><field name="name">incident_tree</field><field name="model">moyan.incident</field><field name="arch" type="xml">
+<tree><field name="name"/><field name="occurred_at"/><field name="actor"/><field name="state"/></tree>
+</field></record>
+<record id="incident_form" model="ir.ui.view"><field name="name">incident_form</field><field name="model">moyan.incident</field><field name="arch" type="xml">
+<form><header><button name="action_close" type="object" string="Tandai ditangani" groups="moyan_operations.group_consultant" invisible="state != 'open'"/><field name="state" widget="statusbar" readonly="1"/></header><sheet><group><field name="name"/><field name="notice"/><field name="occurred_at"/><field name="actor"/><field name="activity"/><field name="follow_up"/></group></sheet></form>
+</field></record>
+<record id="incident_search" model="ir.ui.view"><field name="name">incident_search</field><field name="model">moyan.incident</field><field name="arch" type="xml">
+<search><field name="name"/></search>
+</field></record>
+<record id="action_incident" model="ir.actions.act_window"><field name="name">L-21 Audit / Insiden — PROTOTYPE</field><field name="res_model">moyan.incident</field><field name="view_mode">tree,form</field><field name="domain">[]</field><field name="context">{}</field></record>
+</odoo>

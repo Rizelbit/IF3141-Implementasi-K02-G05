@@ -1,0 +1,21 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_moyan_order_cashier,moyan.order cashier,model_moyan_order,group_cashier,1,1,1,0
+access_moyan_order_production,moyan.order production,model_moyan_order,group_production,1,0,0,0
+access_moyan_order_checker,moyan.order checker,model_moyan_order,group_checker,1,1,0,0
+access_moyan_order_reviewer,moyan.order reviewer,model_moyan_order,group_reviewer,1,0,0,0
+access_moyan_order_finance,moyan.order finance,model_moyan_order,group_finance,1,0,0,0
+access_moyan_order_warehouse,moyan.order warehouse,model_moyan_order,group_warehouse,1,0,0,0
+access_moyan_order_line_cashier,moyan.order.line cashier,model_moyan_order_line,group_cashier,1,1,1,0
+access_moyan_order_line_production,moyan.order.line production,model_moyan_order_line,group_production,1,1,0,0
+access_moyan_order_line_checker,moyan.order.line checker,model_moyan_order_line,group_checker,1,0,0,0
+access_moyan_order_line_reviewer,moyan.order.line reviewer,model_moyan_order_line,group_reviewer,1,0,0,0
+access_moyan_order_line_warehouse,moyan.order.line warehouse,model_moyan_order_line,group_warehouse,1,0,0,0
+access_moyan_order_line_finance,moyan.order.line finance,model_moyan_order_line,group_finance,1,0,0,0
+access_moyan_pr_warehouse,moyan.pr warehouse,model_moyan_pr,group_warehouse,1,1,1,0
+access_moyan_pr_manager,moyan.pr manager,model_moyan_pr,group_manager,1,1,0,0
+access_moyan_pr_finance,moyan.pr finance,model_moyan_pr,group_finance,1,1,0,0
+access_moyan_pr_reviewer,moyan.pr reviewer,model_moyan_pr,group_reviewer,1,0,0,0
+access_moyan_import_warehouse,moyan.import warehouse,model_moyan_import,group_warehouse,1,1,1,0
+access_moyan_reconciliation_finance,moyan.reconciliation finance,model_moyan_reconciliation,group_finance,1,1,1,0
+access_moyan_incident_consultant,moyan.incident consultant,model_moyan_incident,group_consultant,1,1,1,0
+access_moyan_incident_reviewer,moyan.incident reviewer,model_moyan_incident,group_reviewer,1,0,0,0
