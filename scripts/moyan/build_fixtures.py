@@ -31,7 +31,7 @@ rec('bom_milk','mrp.bom.line',dict(bom_id=('bom',),product_id=('milk',),product_
 rec('reorder','stock.warehouse.orderpoint',dict(product_id=('milk',),product_min_qty=8,product_max_qty=18,location_id=('stock.stock_location_stock',),trigger='manual'))
 
 for key,name,state,payment in [('draft','KM-002','draft','pending'),('paid','KM-001','paid','paid'),('ready','KM-003','ready','paid'),('delivered','KM-004','delivered','paid'),('failed','KM-005','draft','failed')]:
-    rec('order_'+key,'moyan.order',dict(name=name,pager={'draft':'08','paid':'07','ready':'09','delivered':'10','failed':'11'}[key],ordered_at='2026-11-14 02:00:00',state=state,payment_status=payment,payment_method='qris',amount_tendered=45000,payment_ref='SIM-'+name if payment=='paid' else ''))
+    rec('order_'+key,'moyan.order',dict(name=name,flow_version='legacy',pager={'draft':'08','paid':'07','ready':'09','delivered':'10','failed':'11'}[key],ordered_at='2026-11-14 02:00:00',state=state,payment_status=payment,payment_method='qris',amount_tendered=45000,payment_ref='SIM-'+name if payment=='paid' else ''))
     for item,station in [('coffee','bar'),('toast','kitchen')]:
         line_state = 'done' if key in ('ready','delivered') else ('preparing' if key=='paid' and item=='coffee' else 'waiting')
         vals=dict(order_id=('order_'+key,),product_id=(item,),station=station,quantity=1,price=25000 if item=='coffee' else 20000,note='Gula sedikit' if item=='coffee' else 'Potong dua',state=line_state)
@@ -44,11 +44,12 @@ rec('po_approved','purchase.order',dict(partner_id=('vendor',),currency_id=('bas
 rec('po_line','purchase.order.line',dict(order_id=('po_approved',),name='Susu (kg)',product_id=('milk',),product_qty=10,product_uom=('uom.product_uom_kgm',),price_unit=20000,date_planned='2026-11-14 03:00:00'))
 rec('pr_approved','moyan.pr',dict(po_id=('po_approved',)))
 rec('scrap_milk','stock.scrap',dict(product_id=('milk',),scrap_qty=0.5,product_uom_id=('uom.product_uom_kgm',),origin='SIMULASI Moyan — susu melewati batas simpan'))
-for key,kind,payload in [('menu','menu','Menu Sintetis Baru;28000'),('opening','opening','Susu (kg);5')]:
+for key,kind,payload in [('menu','menu','source_id,code,name,price,station,uom_xmlid\nmenu-01,IMP-MENU-01,Menu Sintetis Baru,28000,bar,uom.product_uom_unit'),('opening','opening','source_id,product_code,quantity\nopening-01,KM-MILK,5')]:
     rec('import_'+key,'moyan.import',dict(name='IMP-KM-'+key.upper(),kind=kind,payload=payload))
 for key,order,amount in [('match','paid',45000),('diff','ready',44000)]:
     rec('recon_'+key,'moyan.reconciliation',dict(name='SIM-KM-001' if key=='match' else 'SIM-KM-003',order_id=('order_'+order,),date='2026-11-14',external_amount=amount))
 rec('incident','moyan.incident',dict(name='INC-KM-001 Selisih pembanding',occurred_at='2026-11-14 03:00:00',actor='Finance Fiktif',activity='Fixture: pembanding SIM-KM-003 berbeda IDR 1000.',follow_up='Cek ulang berkas sintetis; tidak ada bank nyata yang dihubungi.'))
 parts.append('<function model="moyan.fixture.setup" name="initialize"/>')
+parts.append('<function model="moyan.fixture.setup" name="prepare_business_demo"/>')
 parts.append('</odoo>')
 Path('custom_addons/moyan_dev_fixture/data/fixtures.xml').write_text('\n'.join(parts),encoding='utf-8')

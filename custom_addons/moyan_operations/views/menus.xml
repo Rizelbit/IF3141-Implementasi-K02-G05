@@ -1,19 +1,28 @@
-<odoo><menuitem id="root" name="Kopi Moyan" sequence="5"/>
-<menuitem id="menu_orders" name="Kasir prototype" parent="root" action="action_orders" groups="group_cashier" sequence="10"/>
-<menuitem id="menu_queue" name="Antrean Bar / Kitchen" parent="root" action="action_queue" groups="group_production,group_checker" sequence="20"/>
-<menuitem id="menu_checker" name="Verifikasi &amp; Penyerahan" parent="root" action="action_checker" groups="group_checker" sequence="30"/>
-<menuitem id="menu_menu" name="Katalog Menu" parent="root" action="action_menu" groups="group_warehouse,group_manager" sequence="40"/>
-<menuitem id="menu_bom" name="Resep dan BoM" parent="root" action="action_bom" groups="group_leader,group_manager" sequence="50"/>
-<menuitem id="menu_ingredients" name="Bahan Baku" parent="root" action="action_ingredients" groups="group_warehouse" sequence="60"/>
-<menuitem id="menu_vendors" name="Pemasok" parent="root" action="action_vendors" groups="group_warehouse" sequence="70"/>
-<menuitem id="menu_import" name="Impor Sintetis" parent="root" action="action_import" groups="group_warehouse" sequence="80"/>
-<menuitem id="menu_receipts" name="Penerimaan PO" parent="root" action="action_receipts" groups="group_warehouse" sequence="90"/>
-<menuitem id="menu_scrap" name="Bahan Terbuang" parent="root" action="action_scrap" groups="group_warehouse,group_leader" sequence="100"/>
-<menuitem id="menu_pr" name="Pengajuan &amp; Persetujuan PR" parent="root" action="action_pr" groups="group_warehouse,group_manager,group_finance" sequence="110"/>
-<menuitem id="menu_po" name="Purchase Order" parent="root" action="action_po" groups="group_warehouse,group_manager,group_finance" sequence="120"/>
-<menuitem id="menu_report" name="Laporan Operasional" parent="root" action="action_report" groups="group_reviewer,group_warehouse" sequence="130"/>
-<menuitem id="menu_recon" name="Rekonsiliasi Simulasi" parent="root" action="action_recon" groups="group_finance" sequence="140"/>
-<menuitem id="menu_incident" name="Audit &amp; Insiden Prototype" parent="root" action="action_incident" groups="group_reviewer,group_consultant" sequence="150"/>
-<menuitem id="menu_inventory" name="Stok Opname" parent="root" action="stock.action_view_inventory_tree" groups="group_warehouse" sequence="105"/>
-<menuitem id="menu_users" name="Akun &amp; Hak Akses (Administrator berwenang)" parent="root" action="base.action_res_users" groups="base.group_system" sequence="200"/>
+<odoo>
+    <menuitem id="root" name="Kopi Moyan" sequence="5" />
+    <menuitem id="menu_orders" name="Kasir" parent="root" action="action_orders" sequence="10" groups="group_cashier" />
+    <menuitem id="menu_queue" name="Antrean Bar / Kitchen" parent="root" action="action_queue" sequence="20" groups="group_production,group_bar,group_kitchen,group_checker,group_verifier" />
+    <menuitem id="menu_checker" name="Verifikasi &amp; Penyerahan" parent="root" action="action_checker" sequence="30" groups="group_checker,group_verifier,group_service" />
+    <menuitem id="menu_menu" name="Katalog Menu" parent="root" action="action_menu" sequence="40" groups="group_warehouse,group_manager" />
+    <menuitem id="menu_bom" name="Resep dan BoM" parent="root" action="action_bom" sequence="50" groups="group_leader,group_manager" />
+    <menuitem id="menu_ingredients" name="Bahan Baku" parent="root" action="action_ingredients" sequence="60" groups="group_warehouse" />
+    <menuitem id="menu_vendors" name="Pemasok" parent="root" action="action_vendors" sequence="70" groups="group_warehouse" />
+    <menuitem id="menu_import" name="Impor CSV" parent="root" action="action_import" sequence="80" groups="group_warehouse,group_finance" />
+    <menuitem id="menu_receipts" name="Penerimaan PO" parent="root" action="action_receipts" sequence="90" groups="group_warehouse" />
+    <menuitem id="menu_scrap" name="Bahan Terbuang" parent="root" action="action_scrap" sequence="100" groups="group_warehouse,group_leader" />
+    <menuitem id="menu_count" name="Opname &amp; Koreksi" parent="root" action="action_count" sequence="110" groups="group_warehouse,group_reviewer" />
+    <menuitem id="menu_threshold" name="Stok Minimum" parent="root" action="action_threshold" sequence="120" groups="group_warehouse" />
+    <menuitem id="menu_pr" name="Pengajuan &amp; Persetujuan PR" parent="root" action="action_pr" sequence="130" groups="group_warehouse,group_manager,group_finance" />
+    <menuitem id="menu_po" name="Purchase Order" parent="root" action="action_po" sequence="140" groups="group_warehouse,group_manager,group_finance" />
+    <menuitem id="menu_report" name="Laporan Operasional" parent="root" action="action_report" sequence="150" groups="group_reviewer,group_warehouse,group_manager,group_finance" />
+    <menuitem id="menu_menu_report" name="Penjualan per Menu" parent="root" action="action_menu_report" sequence="160" groups="group_reviewer,group_warehouse,group_manager,group_finance" />
+    <menuitem id="menu_export" name="Ekspor CSV / XLSX" parent="root" action="action_export" sequence="170" groups="group_reviewer,group_warehouse,group_manager,group_finance" />
+    <menuitem id="menu_recon" name="Rekonsiliasi Sintetis" parent="root" action="action_recon" sequence="180" groups="group_finance" />
+    <menuitem id="menu_payment" name="Pembayaran" parent="root" action="action_payment" sequence="190" groups="group_cashier,group_finance" />
+    <menuitem id="menu_consumption" name="Pemakaian Bahan" parent="root" action="action_consumption" sequence="200" groups="group_warehouse,group_reviewer" />
+    <menuitem id="menu_history" name="Arsip Historis" parent="root" action="action_history" sequence="210" groups="group_warehouse,group_reviewer" />
+    <menuitem id="menu_audit" name="Audit Sistem" parent="root" action="action_audit" sequence="220" groups="group_reviewer,group_consultant" />
+    <menuitem id="menu_incident" name="Laporan Insiden" parent="root" action="action_incident" sequence="230" groups="group_reviewer,group_consultant" />
+    <menuitem id="menu_inventory" name="Stok Opname Native" parent="root" action="stock.action_view_inventory_tree" groups="group_warehouse" sequence="245" />
+    <menuitem id="menu_users" name="Akun &amp; Hak Akses (Administrator)" parent="root" action="base.action_res_users" groups="base.group_system" sequence="250" />
 </odoo>

@@ -1,0 +1,4 @@
+<templates xml:space="preserve">
+    <t t-name="moyan_pos_bridge.PagerButton"><button class="control-button btn btn-light rounded-0" t-on-click="onClick">Pager <t t-esc="pos.get_order().moyan_pager || '-'"/></button></t>
+    <t t-name="moyan_pos_bridge.ReceiptPager" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension"><xpath expr="//div[hasclass('pos-receipt')]" position="inside"><div t-if="props.data.moyan_pager">Pager: <t t-esc="props.data.moyan_pager"/> — panggilan manual</div></xpath></t>
+</templates>

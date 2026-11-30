@@ -1,0 +1,128 @@
+<odoo>
+    <record id="rule_moyan_order_company" model="ir.rule">
+        <field name="name">moyan.order allowed companies</field>
+        <field name="model_id" ref="model_moyan_order" />
+        <field name="domain_force">[('company_id','in',company_ids)]</field>
+    </record>
+    <record id="rule_moyan_order_line_company" model="ir.rule">
+        <field name="name">moyan.order.line allowed companies</field>
+        <field name="model_id" ref="model_moyan_order_line" />
+        <field name="domain_force">[('company_id','in',company_ids)]</field>
+    </record>
+    <record id="rule_moyan_pr_company" model="ir.rule">
+        <field name="name">moyan.pr allowed companies</field>
+        <field name="model_id" ref="model_moyan_pr" />
+        <field name="domain_force">[('company_id','in',company_ids)]</field>
+    </record>
+    <record id="rule_moyan_import_company" model="ir.rule">
+        <field name="name">moyan.import allowed companies</field>
+        <field name="model_id" ref="model_moyan_import" />
+        <field name="domain_force">[('company_id','in',company_ids)]</field>
+    </record>
+    <record id="rule_moyan_reconciliation_company" model="ir.rule">
+        <field name="name">moyan.reconciliation allowed companies</field>
+        <field name="model_id" ref="model_moyan_reconciliation" />
+        <field name="domain_force">[('company_id','in',company_ids)]</field>
+    </record>
+    <record id="rule_moyan_incident_company" model="ir.rule">
+        <field name="name">moyan.incident allowed companies</field>
+        <field name="model_id" ref="model_moyan_incident" />
+        <field name="domain_force">[('company_id','in',company_ids)]</field>
+    </record>
+    <record id="rule_moyan_payment_company" model="ir.rule">
+        <field name="name">moyan.payment allowed companies</field>
+        <field name="model_id" ref="model_moyan_payment" />
+        <field name="domain_force">[('company_id','in',company_ids)]</field>
+    </record>
+    <record id="rule_moyan_consumption_company" model="ir.rule">
+        <field name="name">moyan.consumption allowed companies</field>
+        <field name="model_id" ref="model_moyan_consumption" />
+        <field name="domain_force">[('company_id','in',company_ids)]</field>
+    </record>
+    <record id="rule_moyan_audit_company" model="ir.rule">
+        <field name="name">moyan.audit allowed companies</field>
+        <field name="model_id" ref="model_moyan_audit" />
+        <field name="domain_force">[('company_id','in',company_ids)]</field>
+    </record>
+    <record id="rule_moyan_stock_count_company" model="ir.rule">
+        <field name="name">moyan.stock.count allowed companies</field>
+        <field name="model_id" ref="model_moyan_stock_count" />
+        <field name="domain_force">[('company_id','in',company_ids)]</field>
+    </record>
+    <record id="rule_moyan_import_item_company" model="ir.rule">
+        <field name="name">moyan.import.item allowed companies</field>
+        <field name="model_id" ref="model_moyan_import_item" />
+        <field name="domain_force">[('company_id','in',company_ids)]</field>
+    </record>
+    <record id="rule_moyan_history_company" model="ir.rule">
+        <field name="name">moyan.history allowed companies</field>
+        <field name="model_id" ref="model_moyan_history" />
+        <field name="domain_force">[('company_id','in',company_ids)]</field>
+    </record>
+    <record id="rule_station_bar" model="ir.rule">
+        <field name="name">bar station</field>
+        <field name="model_id" ref="model_moyan_order_line" />
+        <field name="groups" eval="[(4,ref('group_bar'))]" />
+        <field name="domain_force">[('station','=','bar')]</field>
+    </record>
+    <record id="rule_station_kitchen" model="ir.rule">
+        <field name="name">kitchen station</field>
+        <field name="model_id" ref="model_moyan_order_line" />
+        <field name="groups" eval="[(4,ref('group_kitchen'))]" />
+        <field name="domain_force">[('station','=','kitchen')]</field>
+    </record>
+    <record id="rule_station_all_cashier" model="ir.rule">
+        <field name="name">cashier all items</field>
+        <field name="model_id" ref="model_moyan_order_line" />
+        <field name="groups" eval="[(4,ref('group_cashier'))]" />
+        <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+    <record id="rule_station_all_production" model="ir.rule">
+        <field name="name">production all items</field>
+        <field name="model_id" ref="model_moyan_order_line" />
+        <field name="groups" eval="[(4,ref('group_production'))]" />
+        <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+    <record id="rule_station_all_checker" model="ir.rule">
+        <field name="name">checker all items</field>
+        <field name="model_id" ref="model_moyan_order_line" />
+        <field name="groups" eval="[(4,ref('group_checker'))]" />
+        <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+    <record id="rule_station_all_verifier" model="ir.rule">
+        <field name="name">verifier all items</field>
+        <field name="model_id" ref="model_moyan_order_line" />
+        <field name="groups" eval="[(4,ref('group_verifier'))]" />
+        <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+    <record id="rule_station_all_service" model="ir.rule">
+        <field name="name">service all items</field>
+        <field name="model_id" ref="model_moyan_order_line" />
+        <field name="groups" eval="[(4,ref('group_service'))]" />
+        <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+    <record id="rule_station_all_reviewer" model="ir.rule">
+        <field name="name">reviewer all items</field>
+        <field name="model_id" ref="model_moyan_order_line" />
+        <field name="groups" eval="[(4,ref('group_reviewer'))]" />
+        <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+    <record id="rule_station_all_warehouse" model="ir.rule">
+        <field name="name">warehouse all items</field>
+        <field name="model_id" ref="model_moyan_order_line" />
+        <field name="groups" eval="[(4,ref('group_warehouse'))]" />
+        <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+    <record id="rule_station_all_finance" model="ir.rule">
+        <field name="name">finance all items</field>
+        <field name="model_id" ref="model_moyan_order_line" />
+        <field name="groups" eval="[(4,ref('group_finance'))]" />
+        <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+    <record id="rule_station_all_manager" model="ir.rule">
+        <field name="name">manager all items</field>
+        <field name="model_id" ref="model_moyan_order_line" />
+        <field name="groups" eval="[(4,ref('group_manager'))]" />
+        <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+</odoo>

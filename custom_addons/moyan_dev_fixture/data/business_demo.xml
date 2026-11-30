@@ -1,0 +1,27 @@
+<odoo noupdate="1">
+    <function model="moyan.fixture.setup" name="prepare_business_demo"/>
+    <record id="order_business" model="moyan.order">
+        <field name="name">MOY-DEMO-NEW</field>
+        <field name="flow_version">integrated</field>
+        <field name="pager">21</field>
+        <field name="payment_method">cash</field>
+        <field name="amount_tendered">50000</field>
+    </record>
+    <record id="line_business_coffee" model="moyan.order.line">
+        <field name="order_id" ref="order_business"/>
+        <field name="product_id" ref="coffee"/>
+        <field name="quantity">2</field>
+        <field name="station">bar</field>
+        <field name="price">25000</field>
+    </record>
+    <record id="import_history" model="moyan.import">
+        <field name="name">IMP-KM-HISTORY</field><field name="kind">history</field>
+        <field name="payload">source_id,date,reference,amount,method
+archive-01,2026-11-01T09:00:00+07:00,HIST-SYNTH-01,45000,qris</field>
+    </record>
+    <record id="import_reconciliation" model="moyan.import">
+        <field name="name">IMP-KM-RECONCILIATION</field><field name="kind">reconciliation</field>
+        <field name="payload">source_id,date,reference,amount,method
+compare-01,2026-11-30,SIM-REPLACE-WITH-REFERENCE,50000,qris</field>
+    </record>
+</odoo>

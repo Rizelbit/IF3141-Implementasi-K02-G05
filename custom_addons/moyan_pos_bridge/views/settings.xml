@@ -1,0 +1,7 @@
+<odoo>
+    <record id="config_form" model="ir.ui.view"><field name="name">moyan.pos.config</field><field name="model">pos.config</field><field name="arch" type="xml">
+        <form><sheet><group><field name="name"/><field name="company_id"/><field name="picking_type_id"/><field name="moyan_bridge"/></group><p>Bridge native POS ke kasir backend. Uang pas; satu pembayaran; tanpa pajak/diskon/refund. Elektronik hanya metode berlabel SIMULASI. Validasi stok membutuhkan server online.</p></sheet></form>
+    </field></record>
+    <record id="config_action" model="ir.actions.act_window"><field name="name">Konfigurasi POS Bridge</field><field name="res_model">pos.config</field><field name="view_mode">tree,form</field><field name="view_id" ref="config_form"/></record>
+    <menuitem id="config_menu" name="POS Bridge (Administrator)" parent="moyan_operations.root" action="config_action" groups="point_of_sale.group_pos_manager" sequence="260"/>
+</odoo>

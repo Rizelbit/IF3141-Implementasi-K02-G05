@@ -1,0 +1,320 @@
+<odoo>
+    <record id="audit_tree" model="ir.ui.view">
+        <field name="name">audit_tree</field>
+        <field name="model">moyan.audit</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" delete="0">
+                <field name="occurred_at" />
+                <field name="actor_id" />
+                <field name="actor_uid" />
+                <field name="actor_name" />
+                <field name="model" />
+                <field name="res_id" />
+                <field name="name" />
+                <field name="changes" />
+            </tree>
+        </field>
+    </record>
+    <record id="audit_form" model="ir.ui.view">
+        <field name="name">audit_form</field>
+        <field name="model">moyan.audit</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <field name="occurred_at" />
+                        <field name="actor_id" />
+                        <field name="actor_uid" />
+                        <field name="actor_name" />
+                        <field name="model" />
+                        <field name="res_id" />
+                        <field name="name" />
+                        <field name="changes" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_audit" model="ir.actions.act_window">
+        <field name="name">Audit Sistem</field>
+        <field name="res_model">moyan.audit</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+    <record id="history_tree" model="ir.ui.view">
+        <field name="name">history_tree</field>
+        <field name="model">moyan.history</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" delete="0">
+                <field name="name" />
+                <field name="date" />
+                <field name="amount" />
+                <field name="method" />
+                <field name="source_id" />
+            </tree>
+        </field>
+    </record>
+    <record id="history_form" model="ir.ui.view">
+        <field name="name">history_form</field>
+        <field name="model">moyan.history</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <field name="name" />
+                        <field name="date" />
+                        <field name="amount" />
+                        <field name="method" />
+                        <field name="source_id" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_history" model="ir.actions.act_window">
+        <field name="name">Arsip Historis</field>
+        <field name="res_model">moyan.history</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+    <record id="payment_tree" model="ir.ui.view">
+        <field name="name">payment_tree</field>
+        <field name="model">moyan.payment</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" delete="0">
+                <field name="order_id" />
+                <field name="reference" />
+                <field name="method" />
+                <field name="amount" />
+                <field name="state" />
+                <field name="confirmed_at" />
+                <field name="confirmed_by" />
+            </tree>
+        </field>
+    </record>
+    <record id="payment_form" model="ir.ui.view">
+        <field name="name">payment_form</field>
+        <field name="model">moyan.payment</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <field name="order_id" />
+                        <field name="reference" />
+                        <field name="method" />
+                        <field name="amount" />
+                        <field name="state" />
+                        <field name="confirmed_at" />
+                        <field name="confirmed_by" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_payment" model="ir.actions.act_window">
+        <field name="name">Pembayaran</field>
+        <field name="res_model">moyan.payment</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+    <record id="consumption_tree" model="ir.ui.view">
+        <field name="name">consumption_tree</field>
+        <field name="model">moyan.consumption</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" delete="0">
+                <field name="order_id" />
+                <field name="product_id" />
+                <field name="quantity" />
+                <field name="uom_id" />
+                <field name="basis" />
+                <field name="move_id" />
+            </tree>
+        </field>
+    </record>
+    <record id="consumption_form" model="ir.ui.view">
+        <field name="name">consumption_form</field>
+        <field name="model">moyan.consumption</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <field name="order_id" />
+                        <field name="product_id" />
+                        <field name="quantity" />
+                        <field name="uom_id" />
+                        <field name="basis" />
+                        <field name="move_id" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_consumption" model="ir.actions.act_window">
+        <field name="name">Mutasi Pemakaian</field>
+        <field name="res_model">moyan.consumption</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+    <record id="count_tree" model="ir.ui.view">
+        <field name="name">count_tree</field>
+        <field name="model">moyan.stock.count</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name" />
+                <field name="product_id" />
+                <field name="location_id" />
+                <field name="system_quantity" />
+                <field name="counted" />
+                <field name="difference" />
+                <field name="variance_percent" />
+                <field name="zero_basis" />
+                <field name="state" />
+            </tree>
+        </field>
+    </record>
+    <record id="count_form" model="ir.ui.view">
+        <field name="name">count_form</field>
+        <field name="model">moyan.stock.count</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_record" type="object" string="Catat hitungan" groups="moyan_operations.group_warehouse" invisible="state != 'draft'" />
+                    <button name="action_apply" type="object" string="Terapkan koreksi native" groups="moyan_operations.group_warehouse" invisible="state != 'recorded'" />
+                    <field name="state" widget="statusbar" readonly="1" />
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name" />
+                        <field name="company_id" />
+                        <field name="product_id" />
+                        <field name="location_id" />
+                        <field name="counted" />
+                        <field name="system_quantity" />
+                        <field name="difference" />
+                        <field name="variance_percent" />
+                        <field name="zero_basis" />
+                        <field name="reason" />
+                        <field name="applied_at" />
+                        <field name="applied_by" />
+                    </group>
+                    <p>Persen = (fisik - sistem) / abs(sistem) x 100. Basis nol dengan fisik nonnol: N/A, ditandai Basis nol.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_count" model="ir.actions.act_window">
+        <field name="name">Opname dan Koreksi</field>
+        <field name="res_model">moyan.stock.count</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+    <record id="threshold_tree" model="ir.ui.view">
+        <field name="name">threshold_tree</field>
+        <field name="model">stock.warehouse.orderpoint</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="product_id" />
+                <field name="location_id" />
+                <field name="company_id" />
+                <field name="product_min_qty" />
+                <field name="product_max_qty" />
+                <field name="moyan_alert" />
+            </tree>
+        </field>
+    </record>
+    <record id="threshold_form" model="ir.ui.view">
+        <field name="name">threshold_form</field>
+        <field name="model">stock.warehouse.orderpoint</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_moyan_check" type="object" string="Periksa ambang" groups="moyan_operations.group_warehouse" invisible="False" />
+                    <button name="action_moyan_pr" type="object" string="Susun PR" groups="moyan_operations.group_warehouse" invisible="False" />
+                </header>
+                <sheet>
+                    <group>
+                        <field name="product_id" />
+                        <field name="location_id" />
+                        <field name="company_id" />
+                        <field name="product_min_qty" />
+                        <field name="product_max_qty" />
+                        <field name="moyan_alert" />
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="activity_ids" />
+                </div>
+            </form>
+        </field>
+    </record>
+    <record id="action_threshold" model="ir.actions.act_window">
+        <field name="name">Stok Minimum</field>
+        <field name="res_model">stock.warehouse.orderpoint</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('product_id.moyan_kind','=','ingredient')]</field>
+        <field name="context">{}</field>
+    </record>
+    <record id="export_form" model="ir.ui.view">
+        <field name="name">export_form</field>
+        <field name="model">moyan.report.export</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="date_from" />
+                    <field name="date_to" />
+                    <field name="kind" />
+                    <field name="format" />
+                </group>
+                <field name="summary" readonly="1" />
+                <footer>
+                    <button name="action_preview" type="object" string="Ringkasan jam / hari / menu / metode" groups="moyan_operations.group_reviewer,moyan_operations.group_warehouse,moyan_operations.group_manager,moyan_operations.group_finance" invisible="False" />
+                    <button name="action_export" type="object" string="Unduh CSV/XLSX" groups="moyan_operations.group_reviewer,moyan_operations.group_warehouse,moyan_operations.group_manager,moyan_operations.group_finance" invisible="False" />
+                    <button string="Tutup" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_export" model="ir.actions.act_window">
+        <field name="name">Ekspor Laporan</field>
+        <field name="res_model">moyan.report.export</field>
+        <field name="view_mode">form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+    <record id="line_pivot" model="ir.ui.view">
+        <field name="name">line_pivot</field>
+        <field name="model">moyan.order.line</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="product_id" type="row" />
+                <field name="subtotal" type="measure" />
+                <field name="quantity" type="measure" />
+                <field name="minutes" type="measure" />
+            </pivot>
+        </field>
+    </record>
+    <record id="action_menu_report" model="ir.actions.act_window">
+        <field name="name">Penjualan per menu</field>
+        <field name="res_model">moyan.order.line</field>
+        <field name="view_mode">pivot,tree,form</field>
+        <field name="domain">[('order_id.payment_status','=','confirmed')]</field>
+        <field name="context">{}</field>
+    </record>
+    <record id="threshold_action_tree" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="threshold_tree" />
+        <field name="act_window_id" ref="action_threshold" />
+    </record>
+    <record id="threshold_action_form" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="threshold_form" />
+        <field name="act_window_id" ref="action_threshold" />
+    </record>
+</odoo>

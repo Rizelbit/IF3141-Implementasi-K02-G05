@@ -1,0 +1,3 @@
+source_id,product_code,quantity
+opening-invalid-01,KM-MILK,-1
+opening-invalid-02,KM-MILK,NaN

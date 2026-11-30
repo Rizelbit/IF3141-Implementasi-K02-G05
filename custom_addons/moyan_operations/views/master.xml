@@ -1,15 +1,75 @@
 <odoo>
-<record id="product_moyan" model="ir.ui.view"><field name="name">product_moyan</field><field name="model">product.template</field><field name="inherit_id" ref="product.product_template_only_form_view"/><field name="arch" type="xml">
-<xpath expr="//sheet" position="inside"><group string="Kopi Moyan"><field name="moyan_kind"/><field name="moyan_station"/><field name="moyan_available"/></group></xpath>
-</field></record>
-<record id="po_moyan" model="ir.ui.view"><field name="name">po_moyan</field><field name="model">purchase.order</field><field name="inherit_id" ref="purchase.purchase_order_form"/><field name="arch" type="xml">
-<xpath expr="//field[@name='origin']" position="after"><field name="moyan_pr_id" groups="moyan_operations.group_warehouse,moyan_operations.group_manager,moyan_operations.group_finance"/></xpath>
-</field></record>
-<record id="action_menu" model="ir.actions.act_window"><field name="name">L-01 Katalog Menu</field><field name="res_model">product.template</field><field name="view_mode">tree,form</field><field name="domain">[('moyan_kind','=','menu')]</field><field name="context">{'default_moyan_kind':'menu'}</field></record>
-<record id="action_bom" model="ir.actions.act_window"><field name="name">L-02 Resep / BoM</field><field name="res_model">mrp.bom</field><field name="view_mode">tree,form</field><field name="domain">[]</field><field name="context">{}</field></record>
-<record id="action_ingredients" model="ir.actions.act_window"><field name="name">L-03 Bahan Baku</field><field name="res_model">product.template</field><field name="view_mode">tree,form</field><field name="domain">[('moyan_kind','=','ingredient')]</field><field name="context">{'default_moyan_kind':'ingredient'}</field></record>
-<record id="action_vendors" model="ir.actions.act_window"><field name="name">L-04 Pemasok</field><field name="res_model">res.partner</field><field name="view_mode">tree,form</field><field name="domain">[('supplier_rank','&gt;',0)]</field><field name="context">{}</field></record>
-<record id="action_receipts" model="ir.actions.act_window"><field name="name">L-11 Penerimaan PO</field><field name="res_model">stock.picking</field><field name="view_mode">tree,form</field><field name="domain">[('picking_type_code','=','incoming')]</field><field name="context">{}</field></record>
-<record id="action_scrap" model="ir.actions.act_window"><field name="name">L-12 Bahan Terbuang</field><field name="res_model">stock.scrap</field><field name="view_mode">tree,form</field><field name="domain">[]</field><field name="context">{}</field></record>
-<record id="action_po" model="ir.actions.act_window"><field name="name">L-16 Purchase Order</field><field name="res_model">purchase.order</field><field name="view_mode">tree,form</field><field name="domain">[]</field><field name="context">{}</field></record>
+    <record id="product_moyan" model="ir.ui.view">
+        <field name="name">product_moyan</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Kopi Moyan">
+                    <field name="moyan_kind" />
+                    <field name="moyan_station" />
+                    <field name="moyan_available" />
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="po_moyan" model="ir.ui.view">
+        <field name="name">po_moyan</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="moyan_pr_id" groups="moyan_operations.group_warehouse,moyan_operations.group_manager,moyan_operations.group_finance" />
+            </xpath>
+        </field>
+    </record>
+    <record id="action_menu" model="ir.actions.act_window">
+        <field name="name">Katalog Menu</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('moyan_kind','=','menu')]</field>
+        <field name="context">{'default_moyan_kind':'menu'}</field>
+    </record>
+    <record id="action_bom" model="ir.actions.act_window">
+        <field name="name">Resep dan BOM</field>
+        <field name="res_model">mrp.bom</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+    <record id="action_ingredients" model="ir.actions.act_window">
+        <field name="name">Bahan Baku</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('moyan_kind','=','ingredient')]</field>
+        <field name="context">{'default_moyan_kind':'ingredient'}</field>
+    </record>
+    <record id="action_vendors" model="ir.actions.act_window">
+        <field name="name">Pemasok</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('supplier_rank','&gt;',0)]</field>
+        <field name="context">{}</field>
+    </record>
+    <record id="action_receipts" model="ir.actions.act_window">
+        <field name="name">Penerimaan PO</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('picking_type_code','=','incoming')]</field>
+        <field name="context">{}</field>
+    </record>
+    <record id="action_scrap" model="ir.actions.act_window">
+        <field name="name">Bahan Terbuang</field>
+        <field name="res_model">stock.scrap</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+    <record id="action_po" model="ir.actions.act_window">
+        <field name="name">Purchase Order</field>
+        <field name="res_model">purchase.order</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
 </odoo>

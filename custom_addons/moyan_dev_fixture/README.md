@@ -1,13 +1,17 @@
-# DEV ONLY — synthetic Kopi Moyan fixtures
+# Kopi Moyan DEV fixture — synthetic data only
 
-Install only on a disposable development/screenshot database after the core
-addon. XML is loaded from manifest `data` despite `--without-demo=all`.
-Stable XML IDs, noupdate and the setup marker prevent duplicate initial stock,
-PO or receipts during upgrades. The helper uses native purchase and stock
-methods to confirm a 10 kg PO and receive 6 kg with a 4 kg backorder.
+Install after `moyan_operations` on a disposable database. Stable XML IDs and
+noupdate/initialization markers prevent upgrade from repeating stock setup.
+Core is independent of this addon and creates no example transactions.
 
-No users, passwords, genuine suppliers, genuine ESB or payment data are seeded.
-Changes made while exercising screens persist; upgrading does not reset them.
-Never use uninstall/reinstall as a reset on a database containing other work.
+Existing KM-001–KM-005 are legacy examples, not evidence of integrated stock.
+New MOY-DEMO-NEW is a draft integrated cash order for two coffees: with 11 kg
+starting stock, 0.20 kg per portion consumes 0.40 kg when payment is confirmed.
+Native PO fixture: 10 kg ordered, 6 received and 4 backordered. Receipt/count
+setup uses native inventory workflows. Do not reset these records by upgrading.
 
-See repository `docs/moyan/SCREENSHOT_ROUTES.md` for fixture states and limits.
+No fixed credentials, genuine suppliers, real ESB/payment data or external bank
+connections. Create short-lived role accounts only in the dev environment.
+
+[Demo guide](../../docs/moyan/M5_DEMO_GUIDE.md) and
+[screenshot routes](../../docs/moyan/SCREENSHOT_ROUTES.md).
