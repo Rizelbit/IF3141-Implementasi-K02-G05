@@ -2,6 +2,24 @@
 
 Tanggal audit: **30 November 2026**. Ini catatan implementasi dan bukti pengujian, bukan isi laporan M5.
 
+## Tindak lanjut log runtime 3 Desember 2026
+
+Log kedua pengguna pukul15:56 menunjukkan kemajuan menjadi **0 failed, 1 error dari 18 post-tests**. Satu error tersisa pada penerimaan parsial: akun Gudang test tidak mempunyai email, sedangkan chatter native Odoo memerlukan identitas email pengirim. Source test/smoke/concurrency kini membuat email sintetis domain `.invalid` dan notifikasi `inbox` untuk semua akun sementara. Operasi penerimaan tetap dijalankan sebagai Gudang; tidak diubah menjadi superuser atau dimatikan chatter-nya. Label state/order_state dan source/source_id juga dibedakan untuk menghilangkan warning duplikat. Hasil Odoo setelah koreksi ini **belum tersedia**, menunggu upgrade + pengujian ulang oleh pengguna.
+
+Pengguna menjalankan install + tests pada `moyan_m5_clean_k02g05_20261130` dan mengirim hasil **0 failed, 5 errors dari 16 post-tests**. Ini belum lulus dan tidak boleh dilanjutkan sebagai bukti demo berhasil. Warning get_resource_path adalah deprecation; Access Denied pada skenario penolakan akses merupakan keluaran tes yang diharapkan.
+
+Perbaikan di working tree setelah log tersebut:
+
+- ACL create/read/write produk template dan variant untuk Gudang/Manager, tanpa unlink atau Settings/Stock Manager global; diperbarui juga di generator. Impor tetap memakai user asli.
+- Test assertion memakai satu kelas exception, sesuai helper TransactionCase Odoo 17; precheck pager dan menu invalid memberi ValidationError sebelum insert.
+- Produk test pengadaan utama dibuat tanpa supplier tax agar nilai 200000 deterministik. Test pajak terpisah memeriksa 15% →230000. Estimasi PR produksi kini memasukkan pajak pemasok/fiscal position, dan pemeriksaan total RFQ final tetap dipertahankan dalam savepoint.
+- Opname mengelevasi hanya pemanggilan apply native ke user sistem setelah role/scope/count/lock diperiksa; audit menyimpan actor asli memakai penanda objek Python yang tidak dapat dipalsukan melalui JSON/RPC. Tes audit actor dan konteks palsu ditambahkan.
+- Orderpoint memakai mail.thread + mail.activity.mixin agar activity dapat memanggil message_notify.
+- Test pembaca view memakai tools.misc.file_path, menggantikan API deprecated.
+- Filter web lokal menambahkan database clean yang sudah dibuat pengguna, tanpa mengubah data database.
+
+Verifikasi setelah patch: **11 tes lokal lulus**, static/XML/ACL dan kompilasi Python lulus. Docker dari lingkungan asisten masih access denied, sehingga **hasil Odoo setelah patch belum tersedia**. Pengguna perlu mengulang `-u moyan_operations,moyan_dev_fixture --test-enable ...` pada database uji yang sama. Tidak perlu reset, install ulang, atau menghapus volume. Panduan urutan recovery ada di M5_DEMO_GUIDE.md.
+
 ## Acuan yang benar-benar dibaca
 
 - `IF3141 - Milestone 3 - K02 - G05.pdf`: FR-01–FR-11, terutama halaman PDF 20–28. FR-04 uang pas/konfirmasi/reference; FR-07 konsumsi sekali setelah pembayaran; FR-09 alert inklusif dan pengadaan; FR-10 KPI/CSV/XLSX; FR-11 login, master, koreksi stok dan approval/access audit.

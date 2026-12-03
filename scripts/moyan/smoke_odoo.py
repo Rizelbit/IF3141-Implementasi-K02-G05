@@ -27,6 +27,7 @@ groups={
 }
 for group,names in groups.items():
  user=env['res.users'].with_context(no_reset_password=True).create({'name':'Smoke '+group,'login':'moyan_smoke_'+group,
+  'email':'smoke_'+group+'@moyan.example.invalid','notification_type':'inbox',
   'groups_id':[(6,0,[env.ref('moyan_operations.group_'+group).id])]})
  assert not user.has_group('base.group_system')
  for name in names:

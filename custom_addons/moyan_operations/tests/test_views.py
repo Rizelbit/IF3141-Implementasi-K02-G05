@@ -1,7 +1,7 @@
 from lxml import etree
 
 from odoo.addons.base.models.ir_ui_view import get_view_arch_from_file
-from odoo.modules.module import get_module_resource
+from odoo.tools.misc import file_path
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
@@ -12,7 +12,7 @@ class TestViewFiles(TransactionCase):
         # The web server runs --dev=xml. Test its file reader explicitly:
         # database-only get_view tests do not exercise this path.
         for filename in ['orders.xml', 'master.xml', 'operations.xml', 'm5.xml']:
-            path = get_module_resource('moyan_operations', 'views', filename)
+            path = file_path('moyan_operations/views/' + filename)
             for record in etree.parse(path).xpath('//record[@model="ir.ui.view"]'):
                 xmlid = 'moyan_operations.' + record.get('id')
                 with self.subTest(xmlid=xmlid):

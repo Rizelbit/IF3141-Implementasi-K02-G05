@@ -89,6 +89,12 @@ class Order(models.Model):
             vals.setdefault('name', self.env['ir.sequence'].next_by_code('moyan.order') or 'New')
             vals.setdefault('flow_version', 'integrated')
             vals['pager'] = self._pager(vals.get('pager'))
+            if vals['flow_version'] == 'integrated':
+                company_id = vals.get('company_id', self.env.company.id)
+                warehouse_id = vals.get('warehouse_id') or self.default_get(['warehouse_id']).get('warehouse_id')
+                if self.search_count([('company_id', '=', company_id), ('warehouse_id', '=', warehouse_id),
+                        ('pager', '=', vals['pager']), ('state', 'in', ['draft', 'paid', 'ready'])]):
+                    raise ValidationError('Pager masih digunakan pesanan aktif. Pilih nomor lain atau selesaikan penyerahan.')
             prepared.append(vals)
         # The workflow mixin sees internal fields only after role/values were checked.
         records = self._create_prepared(prepared)
@@ -285,7 +291,7 @@ class OrderLine(models.Model):
     company_id = fields.Many2one(related='order_id.company_id', store=True)
     product_id = fields.Many2one('product.product', required=True, domain="[('moyan_kind','=','menu'),('moyan_available','=',True)]")
     pager = fields.Char(related='order_id.pager')
-    order_state = fields.Selection(related='order_id.state')
+    order_state = fields.Selection(related='order_id.state', string='Status pesanan')
     station = fields.Selection([('bar', 'Bar'), ('kitchen', 'Kitchen')], required=True)
     quantity = fields.Float(default=1, required=True)
     uom_id = fields.Many2one('uom.uom', required=True, default=lambda self: self.env.ref('uom.product_uom_unit'))
@@ -295,7 +301,7 @@ class OrderLine(models.Model):
     recipe = fields.Text(readonly=True)
     subtotal = fields.Float(compute='_compute_subtotal', store=True)
     note = fields.Char()
-    state = fields.Selection([('waiting', 'Menunggu'), ('preparing', 'Diproses'), ('done', 'Selesai')], default='waiting', required=True, readonly=True)
+    state = fields.Selection([('waiting', 'Menunggu'), ('preparing', 'Diproses'), ('done', 'Selesai')], default='waiting', required=True, readonly=True, string='Status item')
     started_at = fields.Datetime(readonly=True)
     finished_at = fields.Datetime(readonly=True)
     minutes = fields.Float(compute='_compute_minutes', store=True)
@@ -346,6 +352,8 @@ class OrderLine(models.Model):
             if not self.env.su and (order.state != 'draft' or order.payment_id):
                 raise UserError('Pesanan lunas terkunci.')
             p = self.env['product.product'].browse(vals.get('product_id'))
+            if not self.env.su and (not p.active or p.moyan_kind != 'menu' or not p.moyan_available or not p.moyan_station):
+                raise ValidationError('Pilih menu aktif dan tersedia dengan stasiun penyiapan yang valid.')
             for key, value in [('price', p.lst_price), ('station', p.moyan_station), ('uom_id', p.uom_id.id)]:
                 if not self.env.su and key in vals and vals[key] != value:
                     raise ValidationError('Harga, stasiun, dan satuan berasal dari master menu.')

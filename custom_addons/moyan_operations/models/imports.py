@@ -141,9 +141,9 @@ class ImportItem(models.Model):
     _description = 'Ledger identitas sumber impor'
 
     company_id = fields.Many2one('res.company', required=True)
-    source = fields.Char(required=True)
+    source = fields.Char(required=True, string='Sistem sumber')
     kind = fields.Char(required=True)
-    source_id = fields.Char(required=True)
+    source_id = fields.Char(required=True, string='ID sumber')
     signature = fields.Char(required=True)
     batch_id = fields.Many2one('moyan.import', required=True, ondelete='restrict')
     target_model = fields.Char()

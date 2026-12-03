@@ -1,6 +1,6 @@
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
-from .workflow import role, lock
+from .workflow import role, lock, as_inventory_manager
 
 
 class StockMove(models.Model):
@@ -30,7 +30,7 @@ class StockMove(models.Model):
 
 class Orderpoint(models.Model):
     _name = 'stock.warehouse.orderpoint'
-    _inherit = ['stock.warehouse.orderpoint', 'mail.activity.mixin']
+    _inherit = ['stock.warehouse.orderpoint', 'mail.thread', 'mail.activity.mixin']
 
     moyan_alert = fields.Boolean(readonly=True, copy=False)
 
@@ -180,7 +180,7 @@ class StockCount(models.Model):
             if quant.quantity != rec.system_quantity:
                 raise UserError('Stok berubah setelah pencatatan. Buat hitungan baru sebelum koreksi.')
             quant.with_context(inventory_mode=True).write({'inventory_quantity': rec.counted})
-            result = quant.with_context(inventory_name=rec.name).action_apply_inventory()
+            result = as_inventory_manager(quant).with_context(inventory_name=rec.name).action_apply_inventory()
             if isinstance(result, dict):
                 raise UserError('Inventory meminta pemeriksaan tambahan; gunakan alur native Inventory.')
             rec._change({'state': 'applied', 'applied_at': fields.Datetime.now(), 'applied_by': self.env.uid}, 'inventory_adjusted')

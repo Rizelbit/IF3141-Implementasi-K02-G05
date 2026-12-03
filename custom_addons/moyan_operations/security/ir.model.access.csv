@@ -53,3 +53,7 @@ access_moyan_report_export_manager,moyan.report.export manager,model_moyan_repor
 access_moyan_report_export_finance,moyan.report.export finance,model_moyan_report_export,group_finance,1,1,1,1
 access_stock_warehouse_reader,stock.warehouse reference,stock.model_stock_warehouse,group_reader,1,0,0,0
 access_stock_location_reader,stock.location reference,stock.model_stock_location,group_reader,1,0,0,0
+access_product_product_warehouse,product.product master management,product.model_product_product,group_warehouse,1,1,1,0
+access_product_product_manager,product.product master management,product.model_product_product,group_manager,1,1,1,0
+access_product_template_warehouse,product.template master management,product.model_product_template,group_warehouse,1,1,1,0
+access_product_template_manager,product.template master management,product.model_product_template,group_manager,1,1,1,0

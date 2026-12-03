@@ -40,10 +40,17 @@ class PurchaseRequest(models.Model):
         for rec in self:
             rec.stock = rec.product_id.with_context(location=rec.location_id.id).qty_available
 
-    @api.depends('quantity', 'unit_price')
+    @api.depends('quantity', 'unit_price', 'product_id.supplier_taxes_id',
+        'product_id.supplier_taxes_id.amount', 'product_id.supplier_taxes_id.price_include',
+        'company_id', 'vendor_id', 'vendor_id.property_account_position_id')
     def _compute_total(self):
         for rec in self:
-            rec.estimated_total = rec.quantity * rec.unit_price
+            taxes = rec.product_id.supplier_taxes_id.filtered(lambda tax: tax.company_id == rec.company_id)
+            fiscal_position = rec.vendor_id.with_company(rec.company_id).property_account_position_id
+            if fiscal_position:
+                taxes = fiscal_position.map_tax(taxes)
+            rec.estimated_total = taxes.compute_all(rec.unit_price, currency=rec.company_id.currency_id,
+                quantity=rec.quantity, product=rec.product_id, partner=rec.vendor_id)['total_included']
 
     @api.depends('po_id.order_line.qty_received', 'po_id.order_line.product_qty')
     def _compute_fulfillment(self):
@@ -126,16 +133,17 @@ class PurchaseRequest(models.Model):
             warehouse = self.env['stock.warehouse'].search([('company_id', '=', rec.company_id.id), ('lot_stock_id', '=', rec.location_id.id)], limit=1)
             if not warehouse:
                 raise UserError('Pilih lokasi stok utama gudang agar tujuan penerimaan RFQ jelas.')
-            po = self.env['purchase.order'].with_company(rec.company_id).create({
-                'partner_id': rec.vendor_id.id, 'company_id': rec.company_id.id, 'origin': rec.name,
-                'moyan_pr_id': rec.id, 'currency_id': rec.company_id.currency_id.id,
-                'picking_type_id': warehouse.in_type_id.id,
-                'order_line': [(0, 0, {'product_id': rec.product_id.id, 'name': rec.product_id.name,
-                    'product_qty': rec.quantity, 'product_uom': rec.uom_id.id, 'price_unit': rec.unit_price,
-                    'date_planned': fields.Datetime.add(fields.Datetime.now(), days=rec.lead_days)})]})
-            if po.amount_total > rec.budget:
-                raise UserError('Total RFQ termasuk pajak melebihi anggaran. Revisi persetujuan anggaran sebelum membuat RFQ.')
-            rec._change({'po_id': po.id, 'state': 'rfq'}, 'pr_rfq_created')
+            with self.env.cr.savepoint():
+                po = self.env['purchase.order'].with_company(rec.company_id).create({
+                    'partner_id': rec.vendor_id.id, 'company_id': rec.company_id.id, 'origin': rec.name,
+                    'moyan_pr_id': rec.id, 'currency_id': rec.company_id.currency_id.id,
+                    'picking_type_id': warehouse.in_type_id.id,
+                    'order_line': [(0, 0, {'product_id': rec.product_id.id, 'name': rec.product_id.name,
+                        'product_qty': rec.quantity, 'product_uom': rec.uom_id.id, 'price_unit': rec.unit_price,
+                        'date_planned': fields.Datetime.add(fields.Datetime.now(), days=rec.lead_days)})]})
+                if po.amount_total > rec.budget:
+                    raise UserError('Total RFQ termasuk pajak melebihi anggaran. Buat PR revisi dan ajukan persetujuan ulang.')
+                rec._change({'po_id': po.id, 'state': 'rfq'}, 'pr_rfq_created')
 
 
 class Incident(models.Model):

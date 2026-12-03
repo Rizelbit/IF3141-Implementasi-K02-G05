@@ -17,6 +17,7 @@ milk=env.ref('moyan_dev_fixture.milk')
 count=env['moyan.stock.count'].create({'name':'Concurrency setup '+suffix,'product_id':milk.id,'location_id':location.id,'counted':11,'reason':'Dedicated test'})
 count.action_record(); count.action_apply()
 user=env['res.users'].with_context(no_reset_password=True).create({'name':'Concurrency '+suffix,'login':'concurrency_'+suffix,
+ 'email':'concurrency_'+suffix+'@moyan.example.invalid','notification_type':'inbox',
  'groups_id':[(6,0,[env.ref('moyan_operations.group_cashier').id])]})
 used=set(env['moyan.order'].search([('warehouse_id','=',warehouse.id),('state','in',['draft','paid','ready'])]).mapped('pager'))
 pager=next(('%02d'%p for p in range(99,0,-1) if '%02d'%p not in used),None)
@@ -56,7 +57,8 @@ env.invalidate_all()
 actors={}
 for group in ['warehouse','manager','finance']:
  actors[group]=env['res.users'].with_context(no_reset_password=True).create({'name':'RFQ '+group+' '+suffix,
-  'login':'rfq_'+group+'_'+suffix,'groups_id':[(6,0,[env.ref('moyan_operations.group_'+group).id])]})
+  'login':'rfq_'+group+'_'+suffix,'email':'rfq_'+group+'_'+suffix+'@moyan.example.invalid','notification_type':'inbox',
+  'groups_id':[(6,0,[env.ref('moyan_operations.group_'+group).id])]})
 pr=env['moyan.pr'].with_user(actors['warehouse']).create({'name':'Concurrent PR '+suffix,'product_id':milk.id,
  'location_id':warehouse.lot_stock_id.id,'quantity':10,'vendor_id':env.ref('moyan_dev_fixture.vendor').id,'unit_price':20000})
 pr.action_submit(); pr.with_user(actors['manager']).action_manager()

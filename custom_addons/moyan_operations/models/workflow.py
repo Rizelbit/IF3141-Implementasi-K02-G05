@@ -1,7 +1,21 @@
 import json
 
-from odoo import api, fields, models
+from odoo import SUPERUSER_ID, api, fields, models
 from odoo.exceptions import AccessError, UserError
+
+
+_STOCK_ACTOR_TOKEN = object()
+
+
+def as_inventory_manager(record):
+    """Private elevation after scoped count validation, not a client context flag.
+
+    Native inventory explicitly checks the user's stock-manager group. sudo()
+    preserves uid and cannot satisfy that check. Preserve the actual actor with
+    an in-process identity marker that JSON/RPC cannot manufacture.
+    """
+    return record.with_user(SUPERUSER_ID).with_context(
+        _moyan_stock_actor=record.env.uid, _moyan_stock_token=_STOCK_ACTOR_TOKEN)
 
 
 def role(env, *names):
@@ -71,7 +85,8 @@ class Audit(models.Model):
     @api.model
     def _log(self, record, event, values=None, actor=None):
         # Deliberate allowlist at each call site; never pass arbitrary user values.
-        uid = actor or self.env.uid
+        trusted_actor = self.env.context.get('_moyan_stock_actor') if self.env.context.get('_moyan_stock_token') is _STOCK_ACTOR_TOKEN else None
+        uid = actor or trusted_actor or self.env.uid
         company = record.company_id if 'company_id' in record._fields and record.company_id else self.env.company
         return self.sudo().create({'actor_id': uid, 'actor_uid': uid, 'actor_name': self.env['res.users'].sudo().browse(uid).name,
             'company_id': company.id,

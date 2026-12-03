@@ -17,12 +17,13 @@ class TestMoyanWorkflow(TransactionCase):
         for group in ['cashier','bar','kitchen','verifier','service','warehouse','leader','manager','finance','reviewer','consultant']:
             cls.users[group] = cls.env['res.users'].with_context(no_reset_password=True).create({
                 'name': 'Test '+group, 'login': 'moyan_workflow_'+group, 'tz': 'Asia/Jakarta',
+                'email': group+'@moyan.example.invalid', 'notification_type': 'inbox',
                 'groups_id': [(6, 0, [cls.env.ref('moyan_operations.group_'+group).id])]})
         cls.warehouse = cls.env['stock.warehouse'].search([('company_id','=',cls.env.company.id)], limit=1)
         cls.location = cls.warehouse.lot_stock_id
         cls.milk = cls.env['product.product'].create({'name':'Test milk', 'default_code':'TEST-M5-MILK',
             'type':'product', 'moyan_kind':'ingredient', 'uom_id':cls.env.ref('uom.product_uom_kgm').id,
-            'uom_po_id':cls.env.ref('uom.product_uom_kgm').id})
+            'uom_po_id':cls.env.ref('uom.product_uom_kgm').id, 'supplier_taxes_id': [(5, 0, 0)]})
         cls.coffee = cls.env['product.product'].create({'name':'Test coffee', 'type':'consu','moyan_kind':'menu',
             'moyan_station':'bar','list_price':25000})
         cls.toast = cls.env['product.product'].create({'name':'Test toast', 'type':'consu','moyan_kind':'menu',
@@ -131,7 +132,7 @@ class TestMoyanWorkflow(TransactionCase):
         with self.assertRaises(ValidationError):
             cashier.create({'pager':'0'})
         order=self.order()
-        with self.assertRaises((ValidationError,UserError)),self.cr.savepoint():
+        with self.assertRaises(ValidationError),self.cr.savepoint():
             self.order()
         with self.assertRaises(AccessError):
             order.write({'state':'paid'})
@@ -139,7 +140,7 @@ class TestMoyanWorkflow(TransactionCase):
             order.line_ids.write({'finished_at':fields.Datetime.now()})
         with self.assertRaises(AccessError):
             self.env['moyan.order'].with_user(self.users['cashier']).create({'pager':'32','payment_ref':'FORGED'})
-        with self.assertRaises((ValidationError,AccessError)),self.cr.savepoint():
+        with self.assertRaises(ValidationError),self.cr.savepoint():
             cashier.create({'pager':'33','line_ids':[(0,0,{'product_id':self.milk.id,'quantity':1})]})
         with self.assertRaises(AccessError):
             self.env['moyan.audit'].with_user(self.users['cashier']).create({'name':'forged'})
@@ -227,6 +228,10 @@ class TestMoyanWorkflow(TransactionCase):
         self.assertAlmostEqual(count.difference,-.5)
         count.action_apply()
         self.assertAlmostEqual(self.milk.qty_available,10)
+        self.assertFalse(self.users['warehouse'].has_group('stock.group_stock_manager'))
+        audit=self.env['moyan.audit'].search([('model','=','stock.move'),('name','=','stock_move_done'),
+            ('actor_id','=',self.users['warehouse'].id)],limit=1)
+        self.assertTrue(audit, 'Native inventory elevation must retain the real warehouse actor')
 
     def test_import_menu_opening_conflicting_source(self):
         model=self.env['moyan.import'].with_user(self.users['warehouse'])
@@ -251,3 +256,25 @@ class TestMoyanWorkflow(TransactionCase):
         with self.assertRaises(AccessError): audit.unlink()
         with self.assertRaises(AccessError):
             cashier.with_user(cashier).write({'groups_id':[(4,self.env.ref('base.group_system').id)]})
+
+    def test_procurement_budget_includes_tax(self):
+        tax=self.env['account.tax'].create({'name':'Test purchase 15 percent','amount_type':'percent',
+            'amount':15,'type_tax_use':'purchase','company_id':self.env.company.id})
+        self.milk.supplier_taxes_id=[(6,0,[tax.id])]
+        vendor=self.env['res.partner'].create({'name':'Taxed synthetic vendor'})
+        pr=self.env['moyan.pr'].with_user(self.users['warehouse']).create({'name':'TAX-PR','product_id':self.milk.id,
+            'quantity':10,'location_id':self.location.id,'vendor_id':vendor.id,'unit_price':20000})
+        self.assertAlmostEqual(pr.estimated_total,230000)
+        pr.action_submit(); pr.with_user(self.users['manager']).action_manager()
+        finance=pr.with_user(self.users['finance'])
+        finance.budget=200000
+        with self.assertRaises(UserError): finance.action_finance()
+        finance.budget=230000; finance.action_finance()
+        pr.action_po()
+        self.assertAlmostEqual(pr.po_id.amount_total,230000)
+
+    def test_forged_stock_audit_actor_context_is_ignored(self):
+        actor=self.users['warehouse']
+        context={'_moyan_stock_actor':self.users['finance'].id,'_moyan_stock_token':'forged'}
+        audit=self.env['moyan.audit'].with_user(actor).with_context(**context)._log(self.milk,'test_actual_actor')
+        self.assertEqual(audit.actor_id,actor)

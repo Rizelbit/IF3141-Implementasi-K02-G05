@@ -2,6 +2,58 @@
 
 Panduan ini untuk menjalankan implementasi dan mengumpulkan bukti, bukan isi laporan M5. Baca status aktual di `M5_IMPLEMENTATION_STATUS.md`: **versi M5 belum diuji di Docker pada sesi 30 November karena daemon tidak dapat diakses**. Jangan memperlakukan hasil uji versi mockup sebagai hasil uji versi ini.
 
+## Mulai di sini jika install 3 Desember berakhir dengan 5 errors
+
+Jika percobaan kedua sudah turun menjadi **1 error** pada `Unable to send message, please configure the sender's email address`, tetap ulangi langkah upgrade yang sama setelah patch terbaru. Akun uji kini ber-email sintetis dan memakai notifikasi inbox. Tidak perlu mengisi akun test secara manual karena record test dibuat ulang pada setiap pengujian.
+
+Perbaikan sudah diterapkan pada source. Database clean sudah ada, sehingga gunakan **upgrade `-u`**, bukan reset atau `-i` ulang. Jalankan satu blok per langkah dari PowerShell root repo dan periksa hasil sebelum lanjut.
+
+1. Pastikan layanan database hidup dan cek source lokal:
+
+```powershell
+docker compose up -d db
+python scripts/moyan/test_local.py
+```
+
+2. Upgrade kedua addon dan jalankan tes ulang:
+
+```powershell
+docker compose run --rm web odoo -d moyan_m5_clean_k02g05_20261130 -u moyan_operations,moyan_dev_fixture --test-enable --test-tags /moyan_operations --stop-after-init --without-demo=all --dev=xml
+```
+
+Segera periksa exit code:
+
+```powershell
+$LASTEXITCODE
+```
+
+Lanjut hanya jika exit code0 dan ringkasan `0 failed, 0 error(s)`. Jumlah tes bertambah setelah patch. Jika ada error, simpan traceback; jangan mereset database atau melakukan demo seolah tes lulus.
+
+3. Setelah tes lulus, jalankan smoke tanpa menyimpan perubahan:
+
+```powershell
+Get-Content -Raw scripts/moyan/smoke_odoo.py | docker compose run --rm -T web odoo shell -d moyan_m5_clean_k02g05_20261130 --no-http --dev=xml
+```
+
+Harus ada `PASS` dan exit0. Smoke memerlukan MOY-DEMO-NEW masih draft.
+
+4. Setelah smoke lulus, uji konfirmasi pembayaran dan pembuatan RFQ bersamaan:
+
+```powershell
+Get-Content -Raw scripts/moyan/test_concurrent_confirmation.py | docker compose run --rm -T web odoo shell -d moyan_m5_clean_k02g05_20261130 --no-http
+```
+
+Harus ada dua keluaran PASS. Harness ini commit record uji tersendiri dalam database disposable, bukan data pengguna.
+
+5. Aktifkan/muat ulang web untuk demo:
+
+```powershell
+docker compose up -d web
+docker compose restart web
+```
+
+Buka `http://localhost:8069/web/database/selector`, pilih `moyan_m5_clean_k02g05_20261130`, login lalu Kopi Moyan. Filter config kini sudah mencantumkan nama clean ini. Siapkan currency/akun/grup pada bagian5 sebelum walkthrough bagian6. Tetap lakukan tes upgrade pada database terpisah di bagian4 sebelum menyatakan jalur upgrade terverifikasi.
+
 ## 1. Modul dan lingkungan
 
 Odoo 17 Community + PostgreSQL 16, workflow Compose repo. Pasang berurutan:
@@ -91,7 +143,7 @@ Layanan web repo memakai `-d odoo_app`. Odoo membutuhkan `dbfilter` eksplisit ag
 
 Buka `/web/database/selector`, pilih database M5; pastikan benar-benar tercantum. HTTP 200 login saja tidak membuktikan database yang benar. Jangan mengekspos port baru atau membuka server ke internet.
 
-Administrator yang sudah berwenang membuat akun DEV dengan kredensial sementara lewat UI, bukan akun hardcoded pada addon. Beri hanya grup berikut (tanpa Settings global):
+Administrator yang sudah berwenang membuat akun DEV dengan kredensial sementara lewat UI, bukan akun hardcoded pada addon. Isi email sintetis seperti `gudang@moyan.example.invalid`, lalu pilih notifikasi **Handle in Odoo / Inbox** agar chatter native memiliki identitas pengirim tanpa mengirim email eksternal. Ini tidak memerlukan SMTP. Beri hanya grup berikut (tanpa Settings global):
 
 | Akun dev | Grup Kopi Moyan | Tujuan |
 |---|---|---|

@@ -89,6 +89,11 @@ for model,rights in permissions.items():
 for model,module in [('stock.warehouse','stock'),('stock.location','stock')]:
     token=model.replace('.','_')
     lines.append(','.join(['access_'+token+'_reader',model+' reference',module+'.model_'+token,'group_reader','1','0','0','0']))
+for model in ['product.product', 'product.template']:
+    token = model.replace('.', '_')
+    for group in ['warehouse', 'manager']:
+        lines.append(','.join(['access_'+token+'_'+group, model+' master management', 'product.model_'+token,
+            'group_'+group, '1','1','1','0']))
 (ROOT/'security/ir.model.access.csv').write_text('\n'.join(lines)+'\n',encoding='utf-8')
 rules=[]
 for model in permissions:
